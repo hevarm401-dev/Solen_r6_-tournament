@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>SØLEN TOURNAMENTS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>SØLEN <b>TOURNAMENTS</b></span></a>
+    <nav>
+      <a href="#overview">Overview</a><a href="#teams">Teams</a><a href="#matches">Matches</a><a href="#standings">Standings</a>
+    </nav>
+    <button id="loginOpen" class="button button-outline">Owner login</button>
+    <button id="logoutBtn" class="button button-outline hidden">Log out</button>
+  </header>
+
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> COMPETITIVE GAMING • SEASON 01</p>
+        <h1>THE ARENA<br><em>IS YOURS.</em></h1>
+        <p class="hero-sub">The home of competitive Rainbow Six Siege. Follow the teams, track every match, and see who rises to the top.</p>
+        <div class="hero-actions"><a class="button button-red" href="#matches">View matches <span>↗</span></a><a class="text-link" href="#standings">Explore standings ↓</a></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract red tournament artwork">
+        <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-cross">S</div>
+        <div class="art-label">PLAY<br>TO WIN</div>
+        <div class="art-number">01</div>
+      </div>
+      <div class="hero-bottom"><span>EST. 2026</span><span>BUILT FOR COMPETITION</span><span>ERBIL • ONLINE</span></div>
+    </section>
+
+    <section class="section" id="teams">
+      <div class="section-heading"><div><p class="eyebrow">01 / THE ROSTER</p><h2>THE <em>TEAMS</em></h2></div><span class="section-note" id="teamCount">0 TEAMS</span></div>
+      <div id="teamsGrid" class="teams-grid"><div class="empty-state">No teams have been added yet.</div></div>
+    </section>
+
+    <section class="section" id="matches">
+      <div class="section-heading"><div><p class="eyebrow">02 / THE ACTION</p><h2>MATCH <em>CENTER</em></h2></div><span class="section-note">SCHEDULE & RESULTS</span></div>
+      <div id="matchesList" class="matches-list"><div class="empty-state">No matches scheduled yet.</div></div>
+    </section>
+
+    <section class="section" id="standings">
+      <div class="section-heading"><div><p class="eyebrow">03 / THE RANKINGS</p><h2>THE <em>STANDINGS</em></h2></div><span class="section-note">AUTO-CALCULATED</span></div>
+      <div class="table-wrap"><table><thead><tr><th>RANK</th><th>TEAM</th><th>PLAYED</th><th>W</th><th>L</th><th>POINTS</th></tr></thead><tbody id="standingsBody"><tr><td colspan="6" class="empty-cell">Standings will appear when teams and completed matches are added.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section owner-section hidden" id="ownerTools">
+      <div class="section-heading"><div><p class="eyebrow">OWNER ACCESS</p><h2>MANAGE <em>TOURNAMENT</em></h2></div><span class="owner-pill">SIGNED IN</span></div>
+      <div class="owner-grid">
+        <form id="teamForm" class="manage-card">
+          <h3>ADD A TEAM</h3>
+          <label>Team name<input id="teamName" required maxlength="40" placeholder="e.g. NIGHT RAID"></label>
+          <label>Logo image URL <span class="muted">(optional)</span><input id="teamLogo" type="url" placeholder="https://..."></label>
+          <button class="button button-red" type="submit">Add team +</button>
+        </form>
+        <form id="matchForm" class="manage-card">
+          <h3>CREATE A MATCH</h3>
+          <label>Team 1<select id="teamOne" required></select></label>
+          <label>Team 2<select id="teamTwo" required></select></label>
+          <label>Match date & time<input id="matchDate" type="datetime-local"></label>
+          <label>Stage<input id="matchStage" maxlength="40" placeholder="e.g. SEMI-FINAL"></label>
+          <button class="button button-red" type="submit">Create match +</button>
+        </form>
+        <form id="scoreForm" class="manage-card">
+          <h3>UPDATE A RESULT</h3>
+          <label>Match<select id="scoreMatch" required></select></label>
+          <div class="score-inputs"><label>Team 1 score<input id="scoreOne" type="number" min="0" required value="0"></label><label>Team 2 score<input id="scoreTwo" type="number" min="0" required value="0"></label></div>
+          <button class="button button-red" type="submit">Save result</button>
+        </form>
+        <div class="manage-card danger-card">
+          <h3>REMOVE CONTENT</h3>
+          <p>Remove a team or match from the public tournament. This cannot be undone.</p>
+          <label>Team<select id="removeTeam"></select></label><button id="removeTeamBtn" class="button button-outline" type="button">Remove selected team</button>
+          <label>Match<select id="removeMatch"></select></label><button id="removeMatchBtn" class="button button-outline" type="button">Remove selected match</button>
+        </div>
+      </div>
+      <p class="owner-hint">These controls appear on this same page only after your owner account signs in. Visitors can only view the tournament.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">S</span><span>SØLEN <b>TOURNAMENTS</b></span></a><span>NO SHORTCUTS. JUST WINS.</span><span>© 2026 SØLEN</span></footer>
+
+  <dialog id="loginDialog">
+    <form id="loginForm" class="login-card">
+      <button type="button" id="loginClose" class="dialog-close" aria-label="Close">×</button>
+      <p class="eyebrow">RESTRICTED ACCESS</p><h2>OWNER <em>LOGIN</em></h2>
+      <p class="muted">Sign in with the owner account you create in Supabase.</p>
+      <label>Email<input id="loginEmail" type="email" autocomplete="username" required></label>
+      <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+      <button class="button button-red" type="submit">Sign in</button>
+      <p id="loginMessage" class="form-message" role="status"></p>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
